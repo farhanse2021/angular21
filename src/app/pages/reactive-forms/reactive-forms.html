@@ -1,0 +1,51 @@
+<form class="container mt-4" [formGroup]="empForm">
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input type="text" class="form-control" formControlName="name" placeholder="Enter name">
+    <div class="text-danger">
+    @if(empForm.controls['name'].touched || empForm.controls['name'].dirty
+    )
+    {
+        @if(empForm.controls['name'].errors?.['required'])
+        {
+            <span>This is required</span>
+        }
+        @if(empForm.controls['name'].errors?.['minlength'])
+        {
+            <span>Min 4 characters are required</span>
+        }
+    }
+    </div>
+
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Role</label>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" FormControlName="role"   id="role1">
+      <label class="form-check-label" for="role1">Developer</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="radio" FormControlName="role"   id="role2">
+      <label class="form-check-label" for="role2">Manager</label>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Department</label>
+    <select class="form-select" FormControlName="department" >
+      <option selected disabled>Select department</option>
+      <option>IT</option>
+      <option>HR</option>
+      <option>Finance</option>
+      <option>Marketing</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Salary</label>
+    <input type="number" class="form-control" FormControlName="salary"  placeholder="Enter salary">
+  </div>
+
+  <button type="submit" [disabled]="empForm.invalid" class="btn btn-primary">Submit</button>
+</form>

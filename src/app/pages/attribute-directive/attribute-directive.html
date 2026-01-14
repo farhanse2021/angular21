@@ -1,0 +1,27 @@
+<div [ngClass]="myclass">Div1</div>
+
+
+<button class="btn" (click)="ToggleActivation()" [ngClass]="isActive == true ? 'btn-success' : 'btn-danger'">Active</button>
+
+
+<div class="row">
+    <input type="number" [(ngModel)]="marks" >
+</div>
+
+<div class="row">
+    <p [ngClass]="marks > 50 ? 'text-primary' : 'text-danger'"
+    
+    >Marks: {{marks}}</p>
+</div>
+
+<div class="row">
+    <input type="text" [(ngModel)]="backColor">
+</div>
+
+<div [ngStyle]="{'background-color' : backColor}">
+Div 2
+</div>
+
+<div [ngStyle]="myCss">
+Div 3
+</div>

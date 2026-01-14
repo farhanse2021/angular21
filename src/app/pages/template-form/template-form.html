@@ -1,0 +1,63 @@
+<div class="container mt-4">
+  <form #formData="ngForm">
+    <!-- Name -->
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input type="text" #name="ngModel" class="form-control" required minlength="5" name="name" [(ngModel)]="empObj.name" placeholder="Enter name">
+      <div class="text-danger">
+        @if(name.touched || name.dirty)
+        {
+        @if (name.errors?.['required'])
+        {
+        <span>This is required</span>
+        }
+        @else if (name.errors?.['minlength'])
+        {
+     <span>Min 5 characters needed</span>
+        }
+        }
+
+      </div>
+    </div>
+
+    <!-- Role -->
+    <div class="mb-3">
+      <label class="form-label">Role</label>
+      <input type="text" class="form-control" name="role" [(ngModel)]="empObj.role" placeholder="Enter role">
+    </div>
+
+    <!-- Department -->
+    <div class="mb-3">
+      <label class="form-label">Department</label>
+      <select class="form-select" name="department" [(ngModel)]="empObj.department">
+        <option selected disabled>Select department</option>
+        <option>HR</option>
+        <option>IT</option>
+        <option>Finance</option>
+        <option>Marketing</option>
+      </select>
+    </div>
+
+    <!-- Salary -->
+    <div class="mb-3">
+      <label class="form-label">Salary</label>
+      <input type="number" class="form-control" name="salary" [(ngModel)]="empObj.salary" placeholder="Enter salary">
+    </div>
+
+    <!-- Is Active -->
+    <div class="mb-3">
+      <label class="form-label d-block">Status</label>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="isActive" [(ngModel)]="empObj.isActive">
+        <label class="form-check-label">Active</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="isActive"  [(ngModel)]="empObj.isActive">
+        <label class="form-check-label">Inactive</label>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" [disabled]="formData.invalid" class="btn btn-primary">Save Employee</button>
+  </form>
+</div>

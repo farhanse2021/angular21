@@ -1,0 +1,20 @@
+<p>{{deptName}}</p>
+
+<input type="text" [value]="deptName" >
+
+<p [class]="className">Angular Data Binding</p>
+
+<input [type]="inputType">
+
+<button (click)="showMessage()">Show Message</button>
+
+
+<select (change)="ChangeCity()">
+    <option>Austin</option>
+     <option>Denver</option>
+      <option>Newyork</option>
+</select>
+
+<br>
+
+<input type="text" [(ngModel)]="deptName" >
